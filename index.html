@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuadro Sinóptico</title>
+    <style>
+        /* Base y Variables */
+        :root {
+            --color-fondo-raya-clara: #E5E7EB; /* Gris muy claro para el fondo principal */
+            --color-fondo-raya-oscura: #93C5FD; /* Azul claro para el fondo del contenedor principal */
+            --color-borde: black;
+            --grosor-borde: 4px;
+            --espaciado-raya: 33px;
+        }
+
+        /* ---------------------------------- */
+        /* Estilos del Fondo Rayado General */
+        /* ---------------------------------- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            min-height: 100vh;
+            background-color: white;
+            /* Simulación del patrón de rayas horizontales del fondo */
+            background-image: repeating-linear-gradient(0deg, transparent, transparent calc(var(--espaciado-raya) - 2px), var(--color-fondo-raya-clara) calc(var(--espaciado-raya) - 2px), var(--color-fondo-raya-clara) var(--espaciado-raya));
+            background-size: 100% var(--espaciado-raya);
+        }
+
+        /* Contenedor principal centrado */
+        .container {
+            max-width: 1280px; /* 7xl en Tailwind */
+            margin: 0 auto;
+        }
+
+        /* ---------------------------------- */
+        /* Estilos del Cuadro Principal (Cuerpo del Sinóptico) */
+        /* ---------------------------------- */
+        .cuadro-sinoptico {
+            background-color: white;
+            border-radius: 0.5rem; /* rounded-lg */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-xl */
+            padding: 2rem;
+            position: relative;
+            /* Simulación del patrón de rayas internas (dentro del cuadro) */
+            background-image: repeating-linear-gradient(0deg, transparent, transparent calc(var(--espaciado-raya) - 1px), var(--color-fondo-raya-oscura) calc(var(--espaciado-raya) - 1px), var(--color-fondo-raya-oscura) var(--espaciado-raya));
+            background-size: 100% var(--espaciado-raya);
+        }
+
+        /* ---------------------------------- */
+        /* Estilos de la Estructura Principal */
+        /* ---------------------------------- */
+        .estructura {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem; /* gap-6 */
+        }
+
+        /* Lado Izquierdo (Título) */
+        .titulo-container {
+            flex-shrink: 0;
+            width: 280px;
+            text-align: center;
+        }
+
+        .titulo-icono {
+            width: 80px; /* w-20 */
+            height: 80px; /* h-20 */
+            margin: 0 auto 1rem;
+            color: #1F2937; /* gray-800 */
+        }
+
+        .titulo-icono svg {
+            fill: currentColor;
+            width: 100%;
+            height: 100%;
+        }
+
+        .titulo-texto h1 {
+            font-size: 3rem; /* text-5xl */
+            font-weight: 900; /* font-black */
+            margin-bottom: 1rem;
+            line-height: 1;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        .titulo-descripcion {
+            text-align: left;
+            font-size: 0.875rem; /* text-sm */
+            line-height: 1.625; /* leading-relaxed */
+            padding: 0 1rem;
+        }
+
+        .titulo-descripcion p {
+            font-weight: 600; /* font-semibold */
+        }
+
+        /* ---------------------------------- */
+        /* Llave Gráfica (SVG) */
+        /* ---------------------------------- */
+        .llave-grafica {
+            flex-shrink: 0;
+            width: 80px;
+            min-height: 800px;
+            position: relative;
+        }
+
+        .llave-grafica svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .llave-grafica path {
+            fill: none;
+            stroke: var(--color-borde);
+            stroke-width: 5;
+        }
+
+        /* ---------------------------------- */
+        /* Contenido de los Conceptos */
+        /* ---------------------------------- */
+        .contenido-conceptos {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem; /* space-y-6 */
+        }
+
+        .concepto-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem; /* gap-4 */
+        }
+
+        /* Cajas de Conceptos (Izquierda) */
+        .concepto-caja {
+            flex-shrink: 0;
+            border-radius: 9999px; /* rounded-full */
+            padding: 1rem 2rem; /* px-8 py-4 */
+            border: var(--grosor-borde) solid var(--color-borde); /* border-4 border-black */
+            box-shadow: 4px 4px 0 var(--color-borde); /* Simulación de shadow-lg con desplazamiento */
+        }
+
+        .concepto-caja h3 {
+            font-size: 1.5rem; /* text-2xl */
+            font-weight: 900; /* font-black */
+            text-align: center;
+            line-height: 1.2;
+            font-family: 'Arial Black', sans-serif;
+            color: var(--color-borde);
+        }
+
+        /* Colores Específicos */
+        .color-teal { background-color: #6EE7B7; /* teal-300 */ }
+        .color-blue { background-color: #93C5FD; /* blue-300 */ }
+        .color-purple { background-color: #D8B4FE; /* purple-300 */ }
+        .color-pink { background-color: #F9A8D4; /* pink-300 */ }
+        .color-orange { background-color: #FDBA74; /* orange-300 */ }
+
+        /* Icono de Flecha (ChevronRight) */
+        .flecha-separador {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            stroke-width: 4;
+            /* Nota: En HTML puro, debemos usar un SVG o un carácter/imagen de flecha.
+               Usaremos un SVG incrustado para mayor fidelidad. */
+        }
+
+        /* Colores de las Flechas */
+        .flecha-teal { color: #0D9488; /* teal-600 */ }
+        .flecha-blue { color: #2563EB; /* blue-600 */ }
+        .flecha-purple { color: #9333EA; /* purple-600 */ }
+        .flecha-pink { color: #DB2777; /* pink-600 */ }
+        .flecha-orange { color: #EA580C; /* orange-600 */ }
+
+
+        /* Cajas de Contenido (Derecha) */
+        .concepto-contenido {
+            flex: 1;
+            background-color: white;
+            border: var(--grosor-borde) solid var(--color-borde);
+            border-radius: 1.5rem; /* rounded-3xl */
+            padding: 1rem;
+            box-shadow: 4px 4px 0 var(--color-borde); /* Simulación de shadow-lg con desplazamiento */
+        }
+
+        .concepto-contenido p {
+            font-size: 0.875rem; /* text-sm */
+            line-height: 1.625; /* leading-relaxed */
+            margin: 0;
+        }
+
+        .concepto-contenido strong {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="cuadro-sinoptico">
+        <div class="estructura">
+            <div class="titulo-container">
+                <div class="titulo-icono">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-20 h-20 mx-auto text-gray-800"><path d="M15 14c.2-.8.8-1.4 1.6-1.8.6-.3 1.2-.5 1.8-.5a4.3 4.3 0 014 4.3v1a2 2 0 01-2 2h-1c-2.8 0-5-2.2-5-5z"></path><path d="M7 10h4"></path><path d="M10 10v4"></path><path d="M12 2v2"></path><path d="M4.2 4.2l1.4 1.4"></path><path d="M2 12h2"></path><path d="M4.2 19.8l1.4-1.4"></path><path d="M12 22v-2"></path></svg>
+                </div>
+                <div class="titulo-texto">
+                    <h1>CUADRO<br/>SINÓPTICO</h1>
+                </div>
+                <div class="titulo-descripcion">
+                    <p class="font-semibold">Etapa del proceso administrativo que implica dirigir, influir y motivar a las personas para llevar a cabo tareas esenciales.</p>
+                </div>
+            </div>
+
+            <div class="llave-grafica">
+                <svg viewBox="0 0 80 800" preserveAspectRatio="none">
+                    <path
+                        d="M 10 0 L 10 350 Q 10 400 60 400 Q 10 400 10 450 L 10 800"
+                    />
+                </svg>
+            </div>
+
+            <div class="contenido-conceptos">
+                <script>
+                    function chevronRight(className) {
+                        return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="${className}"><path d="m9 18 6-6-6-6"/></svg>`;
+                    }
+                </script>
+
+                <div class="concepto-item">
+                    <div class="concepto-caja color-teal">
+                        <h3>COMPORTAMIENTO<br/>ORGANIZACIONAL</h3>
+                    </div>
+                    <div class="flecha-separador flecha-teal">
+                        <script>document.write(chevronRight('flecha-separador flecha-teal'))</script>
+                    </div>
+                    <div class="concepto-contenido">
+                        <p>
+                            <strong>Individual:</strong> Acciones de cada persona en su ámbito laboral. Incluye actitudes, percepciones y conflictos.<br/>
+                            <strong>Grupal:</strong> Asociación con finalidades comunes, uniendo capacidades del equipo.<br/>
+                            <strong>Objetivos:</strong> Explicar, predecir e influir en el comportamiento.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="concepto-item">
+                    <div class="concepto-caja color-blue">
+                        <h3>GRUPOS Y<br/>EQUIPOS</h3>
+                    </div>
+                    <div class="flecha-separador flecha-blue">
+                        <script>document.write(chevronRight('flecha-separador flecha-blue'))</script>
+                    </div>
+                    <div class="concepto-contenido">
+                        <p>
+                            <strong>Tipos:</strong> Formales (trabajos específicos) e Informales (relaciones sociales).<br/>
+                            <strong>Equipos:</strong> De mando, de tarea, interfuncionales y autodirigidos.<br/>
+                            <strong>Fases:</strong> Formación, conflicto, normalización, desempeño y suspensión.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="concepto-item">
+                    <div class="concepto-caja color-purple">
+                        <h3>MOTIVACIÓN</h3>
+                    </div>
+                    <div class="flecha-separador flecha-purple">
+                        <script>document.write(chevronRight('flecha-separador flecha-purple'))</script>
+                    </div>
+                    <div class="concepto-contenido">
+                        <p>
+                            <strong>Clásicas:</strong> Maslow (jerarquía), McGregor (X-Y), Herzberg (motivadores-higiene).<br/>
+                            <strong>Contemporáneas:</strong> Tres necesidades, fijación de metas, reforzamiento, equidad, expectativas.<br/>
+                            <strong>Proceso:</strong> Necesidad → Deseo → Tensión → Acción → Satisfacción.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="concepto-item">
+                    <div class="concepto-caja color-pink">
+                        <h3>LIDERAZGO</h3>
+                    </div>
+                    <div class="flecha-separador flecha-pink">
+                        <script>document.write(chevronRight('flecha-separador flecha-pink'))</script>
+                    </div>
+                    <div class="concepto-contenido">
+                        <p>
+                            <strong>Definición:</strong> Capacidad de influir en los demás con autoridad gerencial.<br/>
+                            <strong>Tipos:</strong> Transformacional-transaccional, carismático-visionario, liderazgo de equipo.<br/>
+                            <strong>Clave:</strong> Involucra personas, utiliza poder, se basa en valores.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="concepto-item">
+                    <div class="concepto-caja color-orange">
+                        <h3>LA DIRECCIÓN</h3>
+                    </div>
+                    <div class="flecha-separador flecha-orange">
+                        <script>document.write(chevronRight('flecha-separador flecha-orange'))</script>
+                    </div>
+                    <div class="concepto-contenido">
+                        <p>
+                            <strong>Resultado:</strong> Logra que los empleados trabajen con empeño, mantengan relaciones armónicas y alcancen objetivos organizacionales mediante comprensión del comportamiento humano, trabajo en equipo, motivación y liderazgo competente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
